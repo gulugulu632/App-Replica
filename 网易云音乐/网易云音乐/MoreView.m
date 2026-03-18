@@ -114,7 +114,7 @@ NSArray *labels = @[@"音乐卡片", @"编辑资料", @"更换封面", @"隐私�
 //    [[NSNotificationCenter defaultCenter] postNotificationName:@"SwitchChanged" object:nil userInfo:dict];
     //搭配使用:[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleThemeChange:) name:kNightModeChangedNotification object:nil];
     
-    [[NSUserDefaults standardUserDefaults] setBool:YoN forKey:@"NightMode"];
+    //[[NSUserDefaults standardUserDefaults] setBool:YoN forKey:@"NightMode"];
     
     if (self.switchOn) {
         [self.tableView reloadData];
@@ -136,7 +136,6 @@ NSArray *labels = @[@"音乐卡片", @"编辑资料", @"更换封面", @"隐私�
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
 
 /*
 #pragma mark - Navigation

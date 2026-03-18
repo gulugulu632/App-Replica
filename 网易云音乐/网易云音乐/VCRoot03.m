@@ -28,6 +28,7 @@
 @property (nonatomic, strong) PostCell *postCell;
 @property (nonatomic, strong) NoteCell *noteCell;
 
+@property (nonatomic) BOOL isDark;
 @end
 
 @implementation VCRoot03
@@ -165,12 +166,13 @@
 
     //立刻执行刷新
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleThemeChange:) name:@"SwitchChanged" object:nil];
+    self.isDark = NO;
 }
 
 -(void)handleThemeChange:(NSNotification*)notification {
     NSDictionary *userInfo = notification.userInfo;
-    BOOL isDark = [userInfo[@"switch"] boolValue];
-    if (isDark) {
+    self.isDark = [userInfo[@"switch"] boolValue];
+    if (self.isDark) {
         self.view.backgroundColor = [UIColor grayColor];
         self.tableView.backgroundColor = [UIColor grayColor];
 //        MoreView *mv = [[MoreView alloc] init];
@@ -243,7 +245,7 @@
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    return 100;
+    return 30;
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
@@ -280,11 +282,7 @@
 
 -(void)pressMore {
     MoreView *mv = [[MoreView alloc] init];
-//    if (mv.view.backgroundColor = [UIColor grayColor]) {
-//        mv.switchOn = YES;
-//    } else {
-//        mv.switchOn = NO;
-//    }
+    mv.switchOn = self.isDark;
 //    BOOL isNight = [[NSUserDefaults standardUserDefaults] boolForKey:@"NightMode"];
 //    if (!isNight) {
 //        mv.switchOn = NO;

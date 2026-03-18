@@ -110,7 +110,7 @@
     scrollView.showsHorizontalScrollIndicator = NO;
     CGFloat buttonWidth = screenWidth / 4;
     NSArray *titles = @[@"华语雷达", @"私人雷达", @"宝藏雷达", @"新歌雷达", @"黑胶专属"];
-    scrollView.showsHorizontalScrollIndicator = NO;
+    //scrollView.showsHorizontalScrollIndicator = NO;
     scrollView.contentSize = CGSizeMake(buttonWidth * 5, playHeight);
     for (int i = 0; i < titles.count; i++) {
         UIView *container = [[UIView alloc] initWithFrame:CGRectMake(i * buttonWidth, 0, buttonWidth, 100)];//卡片
